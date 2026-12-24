@@ -16,8 +16,8 @@
 :root{
   /* LAYOUT: a 1996 retail software ad.
      Hero = blue sunburst; headline, price sticker and CTAs on the left, a drag-to-spin CSS 3D retail box on the right.
-     Then: yellow ticker, a comic-panel grid of what is new in 6.0, a dark screenshot wall, a green-bar spec sheet
-     beside a README.TXT letter, red install CTA, fine-print footer.
+     Then: README.TXT letter just below the box, yellow ticker, a comic-panel grid of what is new in 6.0,
+     a dark screenshot wall, a green-bar spec sheet, red install CTA, fine-print footer.
      One bold move: the box. Everything else stays flat, hard-edged and printed-looking. */
   --ink:#0d0f1f;
   --paper:#f3f5fb;
@@ -242,8 +242,10 @@ dialog.lb .lb-bar{display:flex;justify-content:space-between;align-items:center;
 dialog.lb .chip{flex:none}
 
 /* ---------- read me first ---------- */
+.note-top{padding-block:0 4.5rem;background:var(--halftone) 0 0/10px 10px,var(--paper)}
+.note-top .readme-win{position:relative;z-index:2;max-width:48rem;margin:-3rem auto 0}
 .readme{padding-block:3.5rem 5rem;background:var(--halftone) 0 0/10px 10px,var(--paper)}
-.read-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2.5rem;align-items:start;margin-top:2.5rem}
+.read-grid{display:grid;grid-template-columns:minmax(0,52rem);justify-content:center;align-items:start;margin-top:2.5rem}
 .greenbar{position:relative;font-family:var(--f-mono);color:#17301c;padding:1.4rem 3.4rem 1.6rem;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
   background:repeating-linear-gradient(180deg,var(--bar) 0 3.1rem,var(--bar-2) 3.1rem 6.2rem)}
 .greenbar::before,.greenbar::after{content:"";position:absolute;top:0;bottom:0;width:2.3rem;border-inline:2px dashed #8fb08f;background:radial-gradient(circle at 50% 50%,#fff 0 .42rem,transparent .45rem) 0 0/100% 1.5rem repeat-y,#e6f1e6}
@@ -327,6 +329,8 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
   .grid{grid-template-columns:minmax(0,1fr)}
   .panel.s2{grid-column:auto}
   .hero{padding-block:2rem 5.5rem}
+  .note-top{padding-bottom:3.5rem}
+  .note-top .readme-win{margin-top:-2.5rem}
   .hero .lede{font-size:1.12rem}
   .ribbon p{font-size:.9rem}
   .greenbar{padding-inline:2.9rem}
@@ -477,6 +481,23 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
   </div>
 </section>
 
+<section class="note-top" id="readme" aria-label="Read me first">
+  <div class="wrap">
+    <div class="w95 readme-win">
+      <div class="tb"><span>README.TXT</span><span class="x" aria-hidden="true">&times;</span></div>
+      <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+      <div class="sunk">
+        <p>Zavier,</p>
+        <p>You got inspired by Pigeon Mission, and I could tell you were thinking you could make something like it. You can. This program is for that.</p>
+        <p>Press Make my starter game. It builds a hero and a first level for you. Then change them, test them, and pick what to add next.</p>
+        <p>Show your dad how it works, too. He may remember the store, and when games came in big boxes.</p>
+        <p>Merry Christmas.</p>
+        <p>Uncle Lou</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="ticker-wrap" aria-label="Highlights">
   <div class="ticker"><ul>
     <li>New! Version 6.0</li><li>Make my starter game</li><li>Live view</li><li>38 building pieces</li><li>Exports to Godot 4.3+</li>
@@ -526,7 +547,7 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
 
 <section class="readme" id="specs">
   <div class="wrap">
-    <h2 class="flag">Read me first</h2>
+    <h2 class="flag">System requirements</h2>
     <div class="read-grid">
       <div class="greenbar" role="group" aria-label="System requirements">
         <h3>SYSTEM REQUIREMENTS</h3>
@@ -538,18 +559,6 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
         <div class="spec-row"><span>Layout</span><i></i><b>Desktop or Classic, your pick</b></div>
         <div class="spec-row"><span>Internet</span><i></i><b>Not needed to play</b></div>
         <div class="spec-row"><span>For a real game</span><i></i><b>Godot 4.3+ (free) for the export</b></div>
-      </div>
-      <div class="w95 readme-win">
-        <div class="tb"><span>README.TXT</span><span class="x" aria-hidden="true">&times;</span></div>
-        <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
-        <div class="sunk">
-          <p>Zavier,</p>
-          <p>You got inspired by Pigeon Mission, and I could tell you were thinking you could make something like it. You can. This program is for that.</p>
-          <p>Press Make my starter game. It builds a hero and a first level for you. Then change them, test them, and pick what to add next.</p>
-          <p>Show your dad how it works, too. He may remember the store, and when games came in big boxes.</p>
-          <p>Merry Christmas.</p>
-          <p>Uncle Lou</p>
-        </div>
       </div>
     </div>
   </div>

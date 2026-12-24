@@ -5121,8 +5121,8 @@ renderPalette();
 </script>
 <script id="v6tour">
 /* Game Builder Studio 6.0: guided start.
-   Welcome, starter game, step bar, coach with spotlight, ideas list, finish list.
-   Add ?tour=off to the address to switch it off, ?tour=on to show the welcome every time. */
+   Welcome on every open, starter game, step bar, coach with spotlight, ideas list, finish list.
+   Add ?tour=off to the address to switch the welcome off. */
 (function () {
 "use strict";
 const $ = id => document.getElementById(id), body = document.body;
@@ -5402,20 +5402,33 @@ function finish() {
 }
 
 /* ---------------- welcome ---------------- */
+function hasSavedGame() {
+  try {
+    return typeof STORAGE_KEY !== "undefined" &&
+      ["", "_2", "_3"].some(slot => !!localStorage.getItem(STORAGE_KEY + slot));
+  } catch (e) { return false; }
+}
 function openWelcome(kind) {
   const first = kind === "first";
+  const returning = first && (!!LS("tour") || hasSavedGame());
   const list = '<ol class="tb-path"><li><span class="n">1</span><span><b>Meet your hero</b>Change how they look, or draw your own.</span></li><li><span class="n">2</span><span><b>Edit level 1</b>Add, move and erase pieces on the grid.</span></li><li><span class="n">3</span><span><b>Test it</b>Play your level and see how it feels.</span></li><li><span class="n">4</span><span><b>Pick what comes next</b>A short list of ideas, like enemies, a boss and a shop.</span></li><li><span class="n">5</span><span><b>Save it</b>Keep the game, download it, or export it to Godot.</span></li></ol>';
+  const firstLead = returning
+    ? "Welcome back. Keep the game that is open, or start a new hero and first level. Then you change them, test them, and pick what to add next."
+    : "You do not have to start from a blank screen. We can build you a hero and a first level right now. Then you change them, test them, and pick what to add next.";
+  const firstActions = returning
+    ? '<div class="tb-act"><button type="button" id="twKeep" data-esc="1">Keep this game</button><button type="button" class="secondary" id="twGo">Make my starter game</button><button type="button" class="secondary" id="twBlank">Build from scratch</button></div>'
+    : '<div class="tb-act"><button type="button" id="twGo">Make my starter game</button><button type="button" class="secondary" id="twBlank">Build from scratch</button><button type="button" class="secondary tb-small" id="twSkip" data-esc="1">Skip the tour</button></div>';
   const ov = modal("tourWelcome", first
-    ? "<h2>Let's make your first game</h2><p class=\"tb-lead\">You do not have to start from a blank screen. We can build you a hero and a first level right now. Then you change them, test them, and pick what to add next.</p>" + list +
-      '<div class="tb-act"><button type="button" id="twGo">Make my starter game</button><button type="button" class="secondary" id="twBlank">Build from scratch</button><button type="button" class="secondary tb-small" id="twSkip" data-esc="1">Skip the tour</button></div>'
+    ? "<h2>Let's make your first game</h2><p class=\"tb-lead\">" + firstLead + "</p>" + list + firstActions
     : "<h2>Take the guided tour</h2><p class=\"tb-lead\">A short walk through the five steps of making a game, using the game you have open right now. Nothing gets replaced.</p>" + list +
       '<div class="tb-act"><button type="button" id="twRun">Start the tour</button><button type="button" class="secondary tb-small" id="twSkip" data-esc="1">Not now</button></div>');
   const go = fn => () => { closeOv(ov); LS("tour", "done"); fn(); };
   const q = id => ov.querySelector("#" + id);
+  if (q("twKeep")) q("twKeep").onclick = () => { closeOv(ov); LS("tour", "done"); };
   if (q("twGo")) q("twGo").onclick = go(() => { makeStarter(); activate(); goStep(0); });
   if (q("twBlank")) q("twBlank").onclick = go(() => { makeScratch(); activate(); goStep(0); });
   if (q("twRun")) q("twRun").onclick = go(() => { activate(); goStep(0); });
-  q("twSkip").onclick = () => { closeOv(ov); LS("tour", "done"); };
+  if (q("twSkip")) q("twSkip").onclick = () => { closeOv(ov); LS("tour", "done"); };
   openOv(ov);
 }
 
@@ -5452,8 +5465,7 @@ window.GBS_TOUR = {
 renderPath();
 function auto() {
   if (force === "off") return;
-  let saved = false; try { saved = typeof STORAGE_KEY !== "undefined" && !!localStorage.getItem(STORAGE_KEY); } catch (e) {}
-  if (force === "on" || (!LS("tour") && !saved)) openWelcome("first");
+  openWelcome("first");
 }
 setTimeout(auto, 350);
 })();
