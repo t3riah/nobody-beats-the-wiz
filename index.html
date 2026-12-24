@@ -236,7 +236,12 @@ a{color:inherit}
 .shot figcaption b{font-weight:900;font-style:italic;text-transform:uppercase;margin-right:.35em}
 .asterisk{margin:1.5rem 0 0;font-family:var(--f-mono);font-size:.95rem;color:#c5cdf5}
 dialog.lb{border:4px solid var(--ink);padding:0;background:#fff;max-width:min(1240px,96vw);box-shadow:10px 10px 0 var(--ink)}
-dialog.lb::backdrop,dialog.setup::backdrop{background:rgba(13,15,31,.78)}
+dialog.lb::backdrop,dialog.setup::backdrop,dialog.readme-pop::backdrop{background:rgba(13,15,31,.78)}
+dialog.readme-pop{padding:0;border:0;background:transparent;width:min(48rem,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:visible;color:#000}
+.readme-pop .w95{box-shadow:10px 10px 0 rgba(0,0,0,.55),1px 1px 0 #000,inset 1px 1px 0 #dfdfdf,inset -1px -1px 0 #808080}
+.readme-pop .sunk{max-height:calc(100dvh - 9rem);overflow:auto}
+.readme-pop .pop-btns{display:flex;justify-content:center;padding:.65rem .6rem .5rem;border-top:2px groove #fff}
+.readme-pop .pop-btns .b95{min-width:7rem}
 dialog.lb img{display:block;max-width:100%;max-height:80vh;margin:auto}
 dialog.lb .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .85rem;background:var(--yellow);border-top:4px solid var(--ink);font-weight:800;font-stretch:84%}
 dialog.lb .chip{flex:none}
@@ -640,6 +645,15 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
   </div>
 </footer>
 
+<dialog class="readme-pop" id="readmePop" aria-labelledby="readmePopTitle">
+  <div class="w95 readme-win">
+    <div class="tb"><span id="readmePopTitle">README.TXT</span><span class="x" aria-hidden="true">&times;</span></div>
+    <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+    <div class="sunk" id="readmePopBody"></div>
+    <div class="pop-btns"><button class="b95" type="button" id="readmeOk">OK</button></div>
+  </div>
+</dialog>
+
 <dialog class="lb" id="lb" aria-label="Screenshot" aria-describedby="lbCap"><img alt="" id="lbImg"><div class="lb-bar"><span id="lbCap"></span><button class="chip" type="button" id="lbClose">Close</button></div></dialog>
 
 <dialog class="setup" id="setup" aria-labelledby="setupTitle">
@@ -769,6 +783,14 @@ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',e
 stage.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft'){base-=14;}else if(k==='ArrowRight'){base+=14;}else if(k==='ArrowUp'){rx=Math.max(-62,rx-8);}else if(k==='ArrowDown'){rx=Math.min(32,rx+8);}else return;e.preventDefault();tween=null;intro=false;sway=0;swayT=performance.now();});
 chips.forEach(function(c){c.addEventListener('click',function(){goTo(c.dataset.turn)})});
 requestAnimationFrame(frame);
+
+/* ---------- README.TXT popup ---------- */
+var readmePop=$('#readmePop'),readmeOk=$('#readmeOk');
+$('#readmePopBody').innerHTML=$('#readme .sunk').innerHTML;
+readmePop.addEventListener('cancel',function(e){e.preventDefault();});
+readmeOk.addEventListener('click',function(){readmePop.close();});
+if(readmePop.showModal)readmePop.showModal();else readmePop.setAttribute('open','');
+setTimeout(function(){readmeOk.focus();},30);
 
 /* ---------- lightbox ---------- */
 var lb=$('#lb'),lbImg=$('#lbImg'),lbCap=$('#lbCap');
