@@ -785,10 +785,12 @@ chips.forEach(function(c){c.addEventListener('click',function(){goTo(c.dataset.t
 requestAnimationFrame(frame);
 
 /* ---------- README.TXT popup ---------- */
-var readmePop=$('#readmePop'),readmeOk=$('#readmeOk');
+var readmePop=$('#readmePop'),readmeOk=$('#readmeOk'),readmeDone=false;
 $('#readmePopBody').innerHTML=$('#readme .sunk').innerHTML;
 readmePop.addEventListener('cancel',function(e){e.preventDefault();});
-readmeOk.addEventListener('click',function(){readmePop.close();});
+readmePop.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}},true);
+readmePop.addEventListener('close',function(){if(!readmeDone){if(readmePop.showModal)readmePop.showModal();else readmePop.setAttribute('open','');setTimeout(function(){readmeOk.focus();},30);}});
+readmeOk.addEventListener('click',function(){readmeDone=true;readmePop.close();});
 if(readmePop.showModal)readmePop.showModal();else readmePop.setAttribute('open','');
 setTimeout(function(){readmeOk.focus();},30);
 
