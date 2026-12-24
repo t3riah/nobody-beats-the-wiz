@@ -271,6 +271,11 @@ dialog.lb .chip{flex:none}
 .readme-win .sunk{padding:1.2rem 1.4rem 1.4rem;font-family:var(--f-mono);font-size:1.02rem;line-height:1.55}
 .readme-win .sunk p{margin:0 0 1rem}
 .readme-win .sunk p:last-child{margin-bottom:0}
+.gabe{padding-block:3.5rem 4.5rem;background:var(--halftone) 0 0/10px 10px,var(--paper);scroll-margin-top:1.5rem}
+.gabe .readme-win{max-width:48rem;margin:0 auto}
+.gabe ol{margin:0 0 1rem;padding-left:1.5rem}
+.gabe li{margin:0 0 .55rem}
+.gabe code{display:block;margin:0 0 1rem;padding:.8rem 1rem;background:#10131c;color:#fff;font-family:var(--f-mono);font-size:.95rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
 
 /* ---------- install CTA + footer ---------- */
 .final{background:var(--red);color:#fff;padding-block:3.5rem 4.5rem;text-align:center;background-image:repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.1) 0 5deg,transparent 5deg 10deg);clip-path:polygon(0 24px,100% 0,100% 100%,0 100%);margin-top:-24px;position:relative}
@@ -594,8 +599,31 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
         <div class="getrow"><div><b>Linux</b><small>64-bit Intel or AMD. 125&nbsp;MB zip.</small></div><a class="b95" href="https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_Linux.zip" download aria-label="Download for Linux">Download</a></div>
         <div class="getrow"><div><b>Any web browser</b><small>One file, 0.4&nbsp;MB. The only choice for tablets and Chromebooks.</small></div><a class="b95" href="Game_Builder_Studio.html" download aria-label="Download the one-file browser version">Download</a></div>
       </div>
+      <div class="getnote"><strong><a href="#gabe">Gabe, read this first</a></strong> before opening the Mac app.</div>
       <div class="getnote">Not sure which Mac you have? Open the Apple menu and choose About This Mac. A Chip line means pick Apple chip. A Processor line means pick Intel.</div>
       <div class="getnote">These programs do not carry a paid publisher signature, so Windows and macOS ask you to confirm the first time. A READ_ME_FIRST.txt inside each zip shows the clicks. Saved games stay inside whichever version you use, so move a game between them with Download JSON and Import.</div>
+    </div>
+  </div>
+</section>
+<section class="gabe" id="gabe" aria-label="Gabe, read this first">
+  <div class="wrap">
+    <div class="w95 readme-win">
+      <div class="tb"><span>GABE_READ_FIRST.TXT</span><span class="x" aria-hidden="true">&times;</span></div>
+      <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+      <div class="sunk">
+        <p>Hey,</p>
+        <p>One heads up on the Mac app. Apple charges developers $99 a year to "sign" apps, and I didn't pay it. So the first time you open it, the Mac will say it can't check who made it. The app is fine. You just tell the Mac once that it's okay.</p>
+        <ol>
+          <li>Apple menu, About This Mac. If you see a Chip line, download "Mac, Apple chip". If you see Processor: Intel, download "Mac, Intel chip".</li>
+          <li>Unzip it and drag "Game Builder Studio" into Applications.</li>
+          <li>Open it. The Mac will refuse. Click Done.</li>
+          <li>Open System Settings, then Privacy &amp; Security. Scroll down and click Open Anyway next to Game Builder Studio. Enter the Mac's password, then open the app again and click Open.</li>
+        </ol>
+        <p>If it says the app is "damaged", open Terminal, paste this, press Return, and try again:</p>
+        <code>xattr -cr "/Applications/Game Builder Studio.app"</code>
+        <p>You only do this once. If you do it before Zavier sees the laptop, he'll never see a warning. If it won't work, the file called Game_Builder_Studio.html opens in any browser with no setup.</p>
+        <p>Lou</p>
+      </div>
     </div>
   </div>
 </section>
