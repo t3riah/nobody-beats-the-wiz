@@ -1,6 +1,6 @@
 # Nobody Beats The Wiz
 
-Game Builder Studio 6.0 gift page for Zavier, from Uncle Lou.
+Game Builder Studio 6.4.3 gift page for Zavier, from Uncle Lou.
 
 Live at https://wiz.no13thfloor.org/
 

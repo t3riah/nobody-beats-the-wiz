@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Game Builder Studio 6.0 at Nobody Beats The Wiz</title>
-<meta name="description" content="A Christmas gift for Zavier from Uncle Lou: install or download Game Builder Studio 6.0 and make your first game.">
+<title>Game Builder Studio 6.4.3 at Nobody Beats The Wiz</title>
+<meta name="description" content="A Christmas gift for Zavier from Uncle Lou: install or download Game Builder Studio 6.4.3 and make your first game.">
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('fonts/archivo.woff2') format('woff2')}
 @font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('fonts/archivo-italic.woff2') format('woff2')}
@@ -16,7 +16,7 @@
 :root{
   /* LAYOUT: a 1996 retail software ad.
      Hero = blue sunburst; headline, price sticker and CTAs on the left, a drag-to-spin CSS 3D retail box on the right.
-     Then: README.TXT letter just below the box, yellow ticker, a comic-panel grid of what is new in 6.0,
+     Then: README.TXT letter just below the box, yellow ticker, a comic-panel grid of what is new in 6.4.3,
      a dark screenshot wall, a green-bar spec sheet, red install CTA, fine-print footer.
      One bold move: the box. Everything else stays flat, hard-edged and printed-looking. */
   --ink:#0d0f1f;
@@ -277,8 +277,20 @@ dialog.lb .chip{flex:none}
 .final h2{margin:0 0 .6rem;font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,5vw,3.6rem);line-height:1;-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em 0 var(--ink);text-wrap:balance}
 .final p{margin:0 auto 1.8rem;max-width:34rem;font-size:1.15rem;font-weight:600}
 .final .btn{background:var(--yellow);color:var(--ink);text-shadow:none;font-size:1.45rem}
-.final .downloads{margin:1.5rem auto 0;font-size:1rem;line-height:1.7}
-.final .downloads a{color:#fff;text-underline-offset:.18em}
+.final .getwin{max-width:42rem;margin:2.4rem auto 0;text-align:left;color:#000;scroll-margin-top:1.5rem;box-shadow:8px 8px 0 var(--ink),1px 1px 0 #000}
+.getwin .sunk{padding:.15rem .5rem}
+.getrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:center;padding:.65rem .3rem;border-bottom:1px solid var(--gray)}
+.getrow:last-child{border-bottom:0}
+.getrow b{display:block;font-weight:800;font-size:1.02rem;line-height:1.25}
+.getrow small{display:block;font-size:.92rem;line-height:1.35;color:#2b2b2b;font-stretch:92%}
+.getrow .b95{min-width:7rem}
+.getnote{padding:.65rem .5rem .1rem;font-size:.92rem;line-height:1.4;font-stretch:92%}
+.getnote:last-child{padding-bottom:.55rem}
+.appbox{margin-top:.7rem;padding-top:.6rem;border-top:2px groove #fff}
+.appbox p{margin:0 0 .4rem}
+.appbox .b95{margin:.15rem .4rem .15rem 0}
+.appbox small{display:block;line-height:1.35;margin-top:.3rem;font-size:.9rem}
+.appbox small a{color:#00007c}
 footer{background:var(--ink);color:#c9d0f0;padding-block:2.5rem calc(3rem + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 2.5rem;align-items:end}
 footer p{margin:0 0 .5rem;font-family:var(--f-mono);font-size:.9rem;line-height:1.5}
@@ -342,6 +354,8 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
   .wz-body{padding-left:.5rem}
   .ticker ul{font-size:1.05rem;gap:.2rem 1rem}
   .ticker li{gap:1rem}
+  .getrow{grid-template-columns:minmax(0,1fr)}
+  .getrow .b95{justify-self:start}
   .price{left:auto;right:0;top:.1rem;width:122px}
   .price .bi{padding:1.8rem .3rem .25rem}
   .price s{font-size:.66rem}
@@ -408,12 +422,12 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
   <div class="wrap">
     <div class="hero-copy">
       <h1>Stop playing games. <span>Start making them.</span></h1>
-      <p class="lede">Press one button and Game Builder Studio 6.0 builds you a hero and a first level. Change them, test them, then add bosses, towns and secret doors until the game is yours.</p>
+      <p class="lede">Press one button and Game Builder Studio 6.4.3 builds you a hero and a first level. Change them, test them, then add bosses, towns and secret doors until the game is yours.</p>
       <div class="cta-row">
         <button class="btn" type="button" data-install><span class="tri"></span>Install now</button>
         <a class="btn alt" href="#features">See what's new</a>
       </div>
-      <p class="fine">One file. No floppy disks. Works on any modern computer with a web browser. <a href="Game_Builder_Studio.html" download>Download a copy</a>.</p>
+      <p class="fine">One file. No floppy disks. Works on any modern computer with a web browser. <a href="Game_Builder_Studio.html" download>Download a copy</a>. Prefer a program with its own icon? <a href="#get">Get the desktop app</a> for Windows, Mac or Linux.</p>
       <noscript><p class="fine"><a href="Game_Builder_Studio.html">Open Game Builder Studio</a></p></noscript>
     </div>
     <div class="stage-col">
@@ -430,7 +444,7 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
               <span class="bw"><b class="bs">STUDIO</b><b class="bf">STUDIO</b></span>
             </div>
             <div class="f-tag">Create your own side-scrolling adventures!</div>
-            <div class="burst f-new" data-n="14" data-r=".78"><div class="bi">NEW!<br>6.0</div></div>
+            <div class="burst f-new" data-n="14" data-r=".78"><div class="bi">NEW!<br>6.4.3</div></div>
             <div class="f-art">
               <i class="cn" style="left:1.4em;top:1.4em"></i><i class="cn" style="left:2.8em;top:.7em"></i><i class="cn" style="left:4.2em;top:1.4em"></i>
               <i class="bk"></i><i class="qb"></i>
@@ -461,7 +475,7 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
           <div class="face spine">
             <svg class="sp-pg" viewBox="0 0 330 260"><use href="#pigeon"/></svg>
             <div class="sp-title"><span class="bw"><b class="bs">GAME BUILDER</b><b class="bf">GAME BUILDER</b></span><span class="bw"><b class="bs">STUDIO</b><b class="bf">STUDIO</b></span></div>
-            <div class="sp-ver">6.0</div>
+            <div class="sp-ver">6.4.3</div>
             <div class="sp-pub">FPD</div>
           </div>
           <div class="face rside"><p>Make your own game</p></div>
@@ -487,11 +501,12 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
       <div class="tb"><span>README.TXT</span><span class="x" aria-hidden="true">&times;</span></div>
       <div class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
       <div class="sunk">
-        <p>Zavier,</p>
-        <p>You got inspired by Pigeon Mission, and I could tell you were thinking you could make something like it. You can. This program is for that.</p>
-        <p>Press Make my starter game. It builds a hero and a first level for you. Then change them, test them, and pick what to add next.</p>
-        <p>Show your dad how it works, too. He may remember the store, and when games came in big boxes.</p>
-        <p>Merry Christmas.</p>
+        <p>Zavi,</p>
+        <p>So, it was really awesome hanging out with you and talking about making games, and especially seeing how inspired you were by the Pigeon Mission game and story! I knew that it made you realize that you can do something similar or even better, and that’s what inspired me to build something to get you started.</p>
+        <p>This is that something.</p>
+        <p>You’re a passionate and thoughtful creator/dude, and I have a feeling you’ll make a lot of things that are so good they surprise you, and I hope this tool gives you a head start on your journey!</p>
+        <p>Also, ask your dad about Nobody Beats The Wiz. He’s old enough to remember when games/software came in big boxes and advertisements were extremely fun and silly.</p>
+        <p>Merry Christmas</p>
         <p>Uncle Lou</p>
       </div>
     </div>
@@ -500,13 +515,13 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
 
 <div class="ticker-wrap" aria-label="Highlights">
   <div class="ticker"><ul>
-    <li>New! Version 6.0</li><li>Make my starter game</li><li>Live view</li><li>38 building pieces</li><li>Exports to Godot 4.3+</li>
+    <li>New! Version 6.4.3</li><li>Make my starter game</li><li>Live view</li><li>38 building pieces</li><li>Exports to Godot 4.3+</li>
   </ul></div>
 </div>
 
 <section class="features" id="features">
   <div class="wrap">
-    <h2 class="flag">New in version 6.0</h2>
+    <h2 class="flag">New in version 6.4.3</h2>
     <div class="grid">
       <article class="panel red s2"><span class="tag">New!</span><span class="spr" data-spr="star"></span><h3>Make my starter game</h3><p>Open the program and press one button. It builds you a hero and a first level, different every time. Then five steps walk you through changing them, testing them and saving your game, with a tip on screen at each one.</p></article>
       <article class="panel"><span class="tag">New!</span><span class="spr" data-spr="qblock"></span><h3>Piece guide</h3><p>Pick Terrain, Blocks, Enemies, Goodies or Town, then pick a piece. A picture and a plain description show what it does before you place it.</p></article>
@@ -553,7 +568,8 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
         <h3>SYSTEM REQUIREMENTS</h3>
         <p class="meta">GBS6.TXT &middot; Page 1 of 1</p>
         <div class="spec-row"><span>Computer</span><i></i><b>Any with a modern web browser</b></div>
-        <div class="spec-row"><span>Hard disk space</span><i></i><b>0.4 MB (one file)</b></div>
+        <div class="spec-row"><span>Hard disk space</span><i></i><b>0.4 MB (one file), or about 400 MB for the desktop app</b></div>
+        <div class="spec-row"><span>Desktop app</span><i></i><b>Optional: Windows, Mac or Linux</b></div>
         <div class="spec-row"><span>Floppy disks</span><i></i><b>0</b></div>
         <div class="spec-row"><span>Controls</span><i></i><b>Mouse, arrow keys or touch</b></div>
         <div class="spec-row"><span>Layout</span><i></i><b>Desktop or Classic, your pick</b></div>
@@ -569,7 +585,18 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
     <h2>Ready to make something?</h2>
     <p>Run the Setup program and it opens Game Builder Studio. Setup takes about four seconds. We timed it.</p>
     <button class="btn" type="button" data-install><span class="tri"></span>Install now</button>
-    <p class="downloads">Or download it straight:<br><a href="Game_Builder_Studio.html" download>Game Builder Studio 6.0, one file</a><br><a href="Game_Builder_Studio_6.0_Retail_Package.zip" download>Retail box package (.zip)</a></p>
+    <div class="w95 getwin" id="get" role="group" aria-labelledby="getTitle">
+      <div class="tb"><span id="getTitle">Downloads</span><span class="x" aria-hidden="true">&times;</span></div>
+      <div class="sunk">
+        <div class="getrow"><div><b>Windows</b><small>Windows 10 or newer. 160&nbsp;MB zip.</small></div><a class="b95" href="https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_Windows.zip" download aria-label="Download for Windows">Download</a></div>
+        <div class="getrow"><div><b>Mac with an Apple chip</b><small>M1 or newer, macOS 13 or newer. 122&nbsp;MB zip.</small></div><a class="b95" href="https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_Mac_AppleSilicon.zip" download aria-label="Download for Mac with an Apple chip">Download</a></div>
+        <div class="getrow"><div><b>Mac with an Intel chip</b><small>macOS 13 or newer. 128&nbsp;MB zip.</small></div><a class="b95" href="https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_Mac_Intel.zip" download aria-label="Download for Mac with an Intel chip">Download</a></div>
+        <div class="getrow"><div><b>Linux</b><small>64-bit Intel or AMD. 125&nbsp;MB zip.</small></div><a class="b95" href="https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_Linux.zip" download aria-label="Download for Linux">Download</a></div>
+        <div class="getrow"><div><b>Any web browser</b><small>One file, 0.4&nbsp;MB. The only choice for tablets and Chromebooks.</small></div><a class="b95" href="Game_Builder_Studio.html" download aria-label="Download the one-file browser version">Download</a></div>
+      </div>
+      <div class="getnote">Not sure which Mac you have? Open the Apple menu and choose About This Mac. A Chip line means pick Apple chip. A Processor line means pick Intel.</div>
+      <div class="getnote">These programs do not carry a paid publisher signature, so Windows and macOS ask you to confirm the first time. A READ_ME_FIRST.txt inside each zip shows the clicks. Saved games stay inside whichever version you use, so move a game between them with Download JSON and Import.</div>
+    </div>
   </div>
 </section>
 </main>
@@ -577,7 +604,7 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
 <footer>
   <div class="wrap">
     <div>
-      <p><strong>Game Builder Studio 6.0</strong> &copy; FPD Interactive. All rights reserved by nobody in particular.</p>
+      <p><strong>Game Builder Studio 6.4.3</strong> &copy; FPD Interactive. All rights reserved by nobody in particular.</p>
       <p>Screens shown are actual screen shots. No floppy disks were harmed in the making of this program.</p>
       <p>Nobody Beats The Wiz was a real store. It is gone now. This page is a gift, not an ad. (But what an ad.)</p>
     </div>
@@ -589,13 +616,13 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
 
 <dialog class="setup" id="setup" aria-labelledby="setupTitle">
   <div class="w95">
-    <div class="tb"><span id="setupTitle">Game Builder Studio 6.0 Setup</span><button class="x" type="button" id="wzX" aria-label="Close Setup">&times;</button></div>
+    <div class="tb"><span id="setupTitle">Game Builder Studio 6.4.3 Setup</span><button class="x" type="button" id="wzX" aria-label="Close Setup">&times;</button></div>
     <div class="wz">
-      <div class="wz-banner"><span class="spr" data-spr="pigeon"></span><b>Game Builder Studio</b><small>Version 6.0</small></div>
+      <div class="wz-banner"><span class="spr" data-spr="pigeon"></span><b>Game Builder Studio</b><small>Version 6.4.3</small></div>
       <div class="wz-body">
         <div data-step="0">
           <h4>Welcome to Setup</h4>
-          <p>Setup will install Game Builder Studio 6.0 on your computer.</p>
+          <p>Setup will install Game Builder Studio 6.4.3 on your computer.</p>
           <p style="margin-top:.7rem">It is recommended that you close all other programs before continuing. Or don't. It's a small program.</p>
           <p style="margin-top:.7rem">Click Next to continue.</p>
         </div>
@@ -621,9 +648,14 @@ dialog.setup{padding:0;border:0;background:transparent;width:min(40rem,calc(100v
         </div>
         <div data-step="4" hidden>
           <h4>Setup is complete</h4>
-          <p>Game Builder Studio 6.0 is installed and registered to <b id="who2"></b>.</p>
+          <p>Game Builder Studio 6.4.3 is installed and registered to <b id="who2"></b>.</p>
           <p>Tip: press <b>Make my starter game</b> first, then press Play.</p>
           <p style="margin-top:.4rem"><a class="b95" id="launch" href="Game_Builder_Studio.html" target="_blank" rel="noopener">Launch Game Builder Studio</a> <a class="b95" href="Game_Builder_Studio.html" download>Download a copy</a></p>
+          <div class="appbox" id="appBox" hidden>
+            <p id="appHead"></p>
+            <div id="appBtns"></div>
+            <small id="appHint"></small>
+          </div>
         </div>
       </div>
     </div>
@@ -721,13 +753,35 @@ var dlg=$('#setup'),steps=$$('[data-step]',dlg),cur=0,copying=false,raf=0;
 var bBack=$('#wzBack'),bNext=$('#wzNext'),bCancel=$('#wzCancel');
 var FILES=['hero_maker.dat','tiles38.pak','pixel_studio.dll','starter_game.exe','live_view.vxd','surprise_me.exe','town_shop.pak','godot_export.bin','readme.txt'];
 function who(){var v=($('#reg-name').value||'').trim();return v||'you'}
+/* the last Setup screen offers the desktop app that fits this computer */
+var APPS={win:['Windows','160 MB','Windows'],macA:['Mac, Apple chip','122 MB','Mac_AppleSilicon'],macI:['Mac, Intel chip','128 MB','Mac_Intel'],lin:['Linux','125 MB','Linux']};
+function whichOS(){
+  var ua=navigator.userAgent||'',pl=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'',touch=navigator.maxTouchPoints>1;
+  if(/Android|iPhone|iPad|iPod|CrOS/.test(ua))return 'none';
+  if(/Win/i.test(pl)||/Windows/.test(ua))return 'win';
+  if(/Mac/i.test(pl)||/Mac OS X/.test(ua))return touch?'none':'mac';
+  if(/Linux|X11/.test(ua)||/Linux/i.test(pl))return /arm|aarch64/i.test(ua+pl)?'none':'lin';
+  return 'any';
+}
+function fillApps(){
+  var os=whichOS(),btns=$('#appBtns'),head=$('#appHead'),hint=$('#appHint'),more=' <a href="#get">All downloads</a>',
+      keys={win:['win'],mac:['macA','macI'],lin:['lin'],any:['win','macA','macI','lin'],none:[]}[os];
+  btns.textContent='';
+  keys.forEach(function(k){var a=document.createElement('a');a.className='b95';a.href='https://github.com/t3riah/nobody-beats-the-wiz/releases/download/v6.4.3/Game_Builder_Studio_6.0_'+APPS[k][2]+'.zip';a.setAttribute('download','');a.textContent=APPS[k][0]+' ('+APPS[k][1]+')';btns.appendChild(a);});
+  if(os==='none'){head.innerHTML='<b>On a tablet or a Chromebook?</b> Use the browser version. It is the same program.';hint.innerHTML='';}
+  else{
+    head.innerHTML='<b>Want it as a program with its own icon?</b> Get the desktop app.';
+    hint.innerHTML=(os==='mac'?'Not sure which Mac? Apple menu, About This Mac. A Chip line means Apple chip. A Processor line means Intel. ':'')+more;
+  }
+  $('#appBox').hidden=false;
+}
 function studio(){return ($('#reg-co').value||'').trim()}
 function show(i){
   cur=i;steps.forEach(function(s,n){s.hidden=n!==i});
   bBack.disabled=(i===0||i>=3);bNext.disabled=(i===3);
   bNext.textContent=i===4?'Finish':(i===2?'Install':'Next >');
   bCancel.hidden=(i===4);
-  if(i===4){var s=studio();$('#who2').textContent=who()+(s?', '+s:'');setTimeout(function(){var l=$('#launch');if(l)l.focus();},30);}
+  if(i===4){var s=studio();$('#who2').textContent=who()+(s?', '+s:'');fillApps();setTimeout(function(){var l=$('#launch');if(l)l.focus();},30);}
   if(i===3){var s2=studio();$('#who1').textContent=who()+(s2?' of '+s2:'');setTimeout(function(){var h=$('#installTitle');if(h)h.focus();},30);runCopy();}
 }
 function runCopy(){
@@ -746,6 +800,7 @@ bBack.addEventListener('click',function(){if(cur>0&&cur<3)show(cur-1);});
 bCancel.addEventListener('click',function(){stopCopy();dlg.close();});
 $('#wzX').addEventListener('click',function(){stopCopy();dlg.close();});
 dlg.addEventListener('close',stopCopy);
+$('#appBox').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href="#get"]'))dlg.close();});
 $('#launch').addEventListener('click',function(){setTimeout(function(){dlg.close()},200)});
 $$('[data-install]').forEach(function(b){b.addEventListener('click',openSetup)});
 })();
